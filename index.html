@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareerPath — Explore Jobs</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand">Career<span>Path</span></a>
+      <nav class="nav-links">
+        <a href="index.html" class="active">Explore Jobs</a>
+        <a href="applications.html">My Applications</a>
+        <a href="profile.html">Profile & CV</a>
+      </nav>
+      <div id="nav-auth"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Find Internships & Entry-Level Roles</h1>
+      <p>Curated vacancies for university students and fresh graduates.</p>
+      <div class="search-bar">
+        <input type="text" id="search-input" oninput="renderJobCards()" placeholder="Search by role title or company..." />
+        <div class="filter-group">
+          <button class="btn btn-primary filter-btn" onclick="filterCategory('All', this)">All</button>
+          <button class="btn filter-btn" onclick="filterCategory('Internship', this)">Internship</button>
+          <button class="btn filter-btn" onclick="filterCategory('Full-time', this)">Full-time</button>
+        </div>
+      </div>
+    </section>
+
+    <p id="jobs-count" style="font-size:0.85rem; color:#64748b; margin-bottom:14px;"></p>
+    <section id="jobs-grid" class="jobs-grid"></section>
+  </main>
+
+  <div id="job-modal" class="modal-backdrop">
+    <div class="modal-content">
+      <span id="m-type" class="badge" style="margin-bottom:8px;"></span>
+      <h2 id="m-title" style="font-size:1.25rem;"></h2>
+      <p id="m-company" style="font-size:0.9rem; color:#64748b; margin-bottom:14px;"></p>
+      <h4 style="font-size:0.85rem; margin-bottom:4px;">Description</h4>
+      <p id="m-desc" style="font-size:0.875rem; color:#475569; margin-bottom:12px;"></p>
+      <h4 style="font-size:0.85rem; margin-bottom:4px;">Requirements</h4>
+      <p id="m-req" style="font-size:0.875rem; color:#475569; margin-bottom:20px;"></p>
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <button onclick="closeJobDetail()" class="btn">Close</button>
+        <button id="m-apply-btn" onclick="submitApplication()" class="btn btn-primary">1-Click Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>CareerPath © 2026 — Agile Software Engineering Project</footer>
+  <script src="js/storage.js"></script>
+  <script src="js/jobs.js"></script>
+</body>
+</html>
