@@ -1,0 +1,152 @@
+[
+  {
+    "id": 1,
+    "title": "Frontend Developer Intern",
+    "company": "GoTo Financial",
+    "location": "Jakarta (Hybrid)",
+    "type": "Internship",
+    "stipend": "IDR 4.5M / month",
+    "desc": "Assist in building responsive web dashboards for merchant payment analytics using modern JavaScript and CSS.",
+    "req": "Final-year CS/IT student, familiar with HTML, CSS, JS, and Git."
+  },
+  {
+    "id": 2,
+    "title": "Junior Product Manager",
+    "company": "Traveloka",
+    "location": "Tangerang",
+    "type": "Full-time",
+    "stipend": "IDR 11M - 14M / month",
+    "desc": "Collaborate with engineering and design squads to define user stories, prioritize backlogs, and track feature adoption.",
+    "req": "Fresh graduate from any major, strong analytical and Agile communication skills."
+  },
+  {
+    "id": 3,
+    "title": "UI/UX Design Intern",
+    "company": "Tokopedia",
+    "location": "Jakarta (Remote)",
+    "type": "Internship",
+    "stipend": "IDR 4M / month",
+    "desc": "Create wireframes, interactive prototypes, and conduct usability testing for buyer discovery flows.",
+    "req": "Portfolio demonstrating Figma proficiency and user-centered design thinking."
+  },
+  {
+    "id": 4,
+    "title": "Junior Data Analyst",
+    "company": "Bank Central Asia (BCA)",
+    "location": "Jakarta",
+    "type": "Full-time",
+    "stipend": "IDR 9.5M - 12M / month",
+    "desc": "Analyze customer transaction trends and build automated BI dashboards for retail banking teams.",
+    "req": "Bachelor's in Statistics, Math, CS, or Economics; proficient in SQL and Excel."
+  },
+  {
+    "id": 5,
+    "title": "Software Engineer Intern (Web)",
+    "company": "Ruangguru",
+    "location": "Jakarta (Hybrid)",
+    "type": "Internship",
+    "stipend": "IDR 4M / month",
+    "desc": "Develop interactive learning modules and optimize page load performance for millions of students.",
+    "req": "Strong fundamentals in JavaScript, DOM manipulation, and REST APIs."
+  },
+  {
+    "id": 6,
+    "title": "Quality Assurance (QA) Engineer",
+    "company": "Tiket.com",
+    "location": "Jakarta",
+    "type": "Full-time",
+    "stipend": "IDR 8.5M - 11M / month",
+    "desc": "Design test plans, execute end-to-end regression testing, and report defects across booking flows.",
+    "req": "Fresh graduate with keen attention to detail and understanding of SDLC/Agile."
+  },
+  {
+    "id": 7,
+    "title": "Business Development Intern",
+    "company": "Shopee Indonesia",
+    "location": "Jakarta",
+    "type": "Internship",
+    "stipend": "IDR 3.8M / month",
+    "desc": "Onboard new SME sellers, analyze campaign performance, and coordinate promotional banners.",
+    "req": "Active 6th-8th semester student, fluent in Excel and strong communication."
+  },
+  {
+    "id": 8,
+    "title": "Junior Frontend Engineer",
+    "company": "Xendit",
+    "location": "Jakarta (Remote)",
+    "type": "Full-time",
+    "stipend": "IDR 12M - 15M / month",
+    "desc": "Build seamless checkout interfaces and developer documentation portals for Southeast Asian businesses.",
+    "req": "Fresh graduate with strong portfolio in React or modern JavaScript frameworks."
+  },
+  {
+    "id": 9,
+    "title": "System Analyst Graduate Program",
+    "company": "Telkom Indonesia",
+    "location": "Bandung",
+    "type": "Full-time",
+    "stipend": "IDR 9M - 11.5M / month",
+    "desc": "Translate business requirements into technical specifications and coordinate cross-functional sprints.",
+    "req": "Bachelor's in Information Systems or Computer Science, GPA min 3.20."
+  },
+  {
+    "id": 10,
+    "title": "Digital Marketing Intern",
+    "company": "Paragon Corp",
+    "location": "Jakarta",
+    "type": "Internship",
+    "stipend": "IDR 3.5M / month",
+    "desc": "Manage social media campaign analytics, content calendars, and campus ambassador activations.",
+    "req": "Creative student with interest in brand storytelling and digital metrics."
+  },
+  {
+    "id": 11,
+    "title": "Cloud & DevOps Intern",
+    "company": "Blibli",
+    "location": "Jakarta (Hybrid)",
+    "type": "Internship",
+    "stipend": "IDR 4.5M / month",
+    "desc": "Support CI/CD pipeline automation, container monitoring, and deployment scripts.",
+    "req": "Familiar with Linux basics, Git workflows, and cloud fundamentals."
+  },
+  {
+    "id": 12,
+    "title": "Junior Fullstack Developer",
+    "company": "Mekari",
+    "location": "Jakarta",
+    "type": "Full-time",
+    "stipend": "IDR 10M - 13M / month",
+    "desc": "Maintain SaaS HR and accounting modules while improving UI responsiveness across devices.",
+    "req": "Fresh graduate with project experience in web development and databases."
+  },
+  {
+    "id": 13,
+    "title": "Product Operations Intern",
+    "company": "Grab Indonesia",
+    "location": "Jakarta",
+    "type": "Internship",
+    "stipend": "IDR 4.2M / month",
+    "desc": "Monitor driver-partner app feedback, triage bug tickets, and assist sprint rollout checklists.",
+    "req": "Structured problem solver comfortable working with spreadsheets and Jira."
+  },
+  {
+    "id": 14,
+    "title": "Junior Cybersecurity Analyst",
+    "company": "Bank Mandiri",
+    "location": "Jakarta",
+    "type": "Full-time",
+    "stipend": "IDR 10M - 13M / month",
+    "desc": "Monitor security alerts, conduct vulnerability assessments, and assist incident response drills.",
+    "req": "Bachelor's in Cyber Security or Informatics; basic network security knowledge."
+  },
+  {
+    "id": 15,
+    "title": "Technical Writer Intern",
+    "company": "Bukalapak",
+    "location": "Remote",
+    "type": "Internship",
+    "stipend": "IDR 3.5M / month",
+    "desc": "Write clear API guides, release notes, and internal Agile documentation for engineering teams.",
+    "req": "Strong English writing skills and ability to understand web technical concepts."
+  }
+]
