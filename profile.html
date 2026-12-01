@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareerPath — Profile & CV</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand">Career<span>Path</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Explore Jobs</a>
+        <a href="applications.html">My Applications</a>
+        <a href="profile.html" class="active">Profile & CV</a>
+      </nav>
+      <div id="nav-auth"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="form-box" style="max-width:560px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+        <h2 style="font-size:1.25rem;">Candidate Profile & CV</h2>
+        <span id="status-badge" class="badge badge-warning">Incomplete</span>
+      </div>
+
+      <form onsubmit="handleSaveProfile(event)">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="prof-name" required />
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="text" id="prof-phone" required placeholder="08123456789" />
+        </div>
+        <div class="form-group">
+          <label>University & Major</label>
+          <input type="text" id="prof-edu" required placeholder="e.g., President University — Information Systems" />
+        </div>
+        <div class="form-group">
+          <label>Skills</label>
+          <input type="text" id="prof-skills" required placeholder="HTML, CSS, JavaScript, Git" />
+        </div>
+        <div class="form-group">
+          <label>CV / Resume Link (Google Drive / PDF URL)</label>
+          <input type="url" id="prof-cv" required placeholder="https://drive.google.com/..." />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Save Profile & CV</button>
+      </form>
+    </div>
+  </main>
+
+  <footer>CareerPath © 2026 — Agile Software Engineering Project</footer>
+  <script src="js/storage.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>
