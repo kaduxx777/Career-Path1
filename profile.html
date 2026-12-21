@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,55 +6,524 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CareerPath — Profile & CV</title>
   <link rel="stylesheet" href="css/style.css" />
+
+  <style>
+    /* PROFILE PAGE DESIGN */
+
+    .profile-page {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 20px 0 45px;
+    }
+
+    .profile-hero {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+      padding: 35px 38px;
+      margin-bottom: 28px;
+      border-radius: 22px;
+      color: white;
+      background: linear-gradient(120deg, #172554, #2563eb 65%, #60a5fa);
+      box-shadow: 0 15px 35px rgba(37, 99, 235, 0.16);
+    }
+
+    .profile-hero::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.09);
+      right: -70px;
+      top: -130px;
+    }
+
+    .profile-hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .profile-eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #bfdbfe;
+      margin-bottom: 10px;
+    }
+
+    .profile-hero h1 {
+      font-size: clamp(1.7rem, 4vw, 2.25rem);
+      line-height: 1.2;
+      margin-bottom: 10px;
+      color: white;
+    }
+
+    .profile-hero p {
+      color: #dbeafe;
+      font-size: 0.9rem;
+      max-width: 480px;
+    }
+
+    .profile-hero-icon {
+      position: relative;
+      z-index: 1;
+      width: 105px;
+      height: 105px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 28px;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.25);
+      font-size: 48px;
+    }
+
+    .profile-layout {
+      display: grid;
+      grid-template-columns: 0.75fr 1.5fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .profile-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .profile-card,
+    .profile-form-card {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      box-shadow: 0 7px 22px rgba(15,23,42,0.045);
+    }
+
+    .profile-card {
+      padding: 25px;
+    }
+
+    .profile-avatar {
+      width: 75px;
+      height: 75px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 17px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+      color: #1d4ed8;
+      font-size: 30px;
+      font-weight: 800;
+    }
+
+    .profile-card h3 {
+      font-size: 1.1rem;
+      color: #172554;
+      margin-bottom: 5px;
+    }
+
+    .profile-card > p {
+      color: #64748b;
+      font-size: 0.83rem;
+    }
+
+    .profile-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 16px;
+      padding: 7px 12px;
+      border-radius: 30px;
+      background: #eff6ff;
+      color: #2563eb;
+      font-size: 0.76rem;
+      font-weight: 750;
+    }
+
+    .profile-status::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .profile-progress-card h3 {
+      margin-bottom: 7px;
+    }
+
+    .profile-progress-card p {
+      color: #64748b;
+      font-size: 0.82rem;
+      margin-bottom: 17px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 9px;
+      overflow: hidden;
+      border-radius: 20px;
+      background: #e2e8f0;
+    }
+
+    .progress-fill {
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #2563eb, #60a5fa);
+    }
+
+    .profile-tip {
+      padding: 20px;
+      border-radius: 16px;
+      background: #eff6ff;
+      border: 1px solid #dbeafe;
+    }
+
+    .profile-tip strong {
+      display: block;
+      color: #1e40af;
+      margin-bottom: 7px;
+      font-size: 0.9rem;
+    }
+
+    .profile-tip p {
+      color: #475569;
+      font-size: 0.8rem;
+      line-height: 1.6;
+    }
+
+    .profile-form-card {
+      padding: 30px;
+    }
+
+    .form-heading {
+      padding-bottom: 20px;
+      margin-bottom: 23px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .form-heading h2 {
+      color: #172554;
+      font-size: 1.3rem;
+      margin-bottom: 6px;
+    }
+
+    .form-heading p {
+      color: #64748b;
+      font-size: 0.84rem;
+    }
+
+    .profile-form-card .form-group {
+      margin-bottom: 21px;
+    }
+
+    .profile-form-card .form-group label {
+      font-size: 0.86rem;
+      color: #334155;
+      margin-bottom: 8px;
+    }
+
+    .profile-form-card .form-group input {
+      min-height: 49px;
+      padding: 13px 15px;
+      border-radius: 11px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      font-size: 0.9rem;
+      transition: 0.2s ease;
+    }
+
+    .profile-form-card .form-group input:focus {
+      background: white;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 4px rgba(37,99,235,0.09);
+    }
+
+    .field-hint {
+      display: block;
+      color: #94a3b8;
+      font-size: 0.74rem;
+      margin-top: 7px;
+    }
+
+    .cv-field {
+      padding: 17px;
+      background: #f8fafc;
+      border: 1px dashed #93c5fd;
+      border-radius: 13px;
+    }
+
+    .cv-field label {
+      display: block;
+      margin-bottom: 9px;
+    }
+
+    .cv-icon {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .cv-icon span {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      background: #dbeafe;
+      color: #2563eb;
+      border-radius: 11px;
+      font-size: 21px;
+    }
+
+    .cv-icon strong {
+      display: block;
+      color: #172554;
+      font-size: 0.85rem;
+    }
+
+    .cv-icon small {
+      color: #64748b;
+      font-size: 0.75rem;
+    }
+
+    .cv-field input {
+      width: 100%;
+    }
+
+    .profile-save-btn {
+      width: 100%;
+      min-height: 51px;
+      margin-top: 7px;
+      border-radius: 11px;
+      font-size: 0.93rem;
+      font-weight: 750;
+      box-shadow: 0 7px 16px rgba(37,99,235,0.16);
+    }
+
+    @media (max-width: 760px) {
+      .profile-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-hero {
+        padding: 27px;
+      }
+
+      .profile-hero-icon {
+        width: 75px;
+        height: 75px;
+        font-size: 34px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .profile-hero {
+        padding: 24px 20px;
+      }
+
+      .profile-hero-icon {
+        display: none;
+      }
+
+      .profile-form-card {
+        padding: 21px;
+      }
+    }
+  </style>
 </head>
+
 <body>
+
+  <!-- NAVBAR -->
   <header class="navbar">
     <div class="nav-container">
-      <a href="index.html" class="brand">Career<span>Path</span></a>
+      <a href="index.html" class="brand">
+        Career<span>Path</span>
+      </a>
+
       <nav class="nav-links">
         <a href="index.html">Explore Jobs</a>
         <a href="applications.html">My Applications</a>
         <a href="profile.html" class="active">Profile & CV</a>
       </nav>
+
       <div id="nav-auth"></div>
     </div>
   </header>
 
   <main class="container">
-    <div class="form-box" style="max-width:560px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
-        <h2 style="font-size:1.25rem;">Candidate Profile & CV</h2>
-        <span id="status-badge" class="badge badge-warning">Incomplete</span>
-      </div>
 
-      <form onsubmit="handleSaveProfile(event)">
-        <div class="form-group">
-          <label>Full Name</label>
-          <input type="text" id="prof-name" required />
+    <div class="profile-page">
+
+      <!-- PROFILE HERO -->
+      <section class="profile-hero">
+        <div class="profile-hero-content">
+          <span class="profile-eyebrow">BUILD YOUR PROFESSIONAL IDENTITY</span>
+          <h1>Your Profile, Your Future.</h1>
+          <p>
+            Create a strong candidate profile and showcase
+            your skills to discover better career opportunities.
+          </p>
         </div>
-        <div class="form-group">
-          <label>Phone Number</label>
-          <input type="text" id="prof-phone" required placeholder="08123456789" />
-        </div>
-        <div class="form-group">
-          <label>University & Major</label>
-          <input type="text" id="prof-edu" required placeholder="e.g., President University — Information Systems" />
-        </div>
-        <div class="form-group">
-          <label>Skills</label>
-          <input type="text" id="prof-skills" required placeholder="HTML, CSS, JavaScript, Git" />
-        </div>
-        <div class="form-group">
-          <label>CV / Resume Link (Google Drive / PDF URL)</label>
-          <input type="url" id="prof-cv" required placeholder="https://drive.google.com/..." />
-        </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;">Save Profile & CV</button>
-      </form>
+
+        <div class="profile-hero-icon">👤</div>
+      </section>
+
+      <div class="profile-layout">
+
+        <!-- LEFT SIDEBAR -->
+        <aside class="profile-sidebar">
+
+          <div class="profile-card">
+            <div class="profile-avatar">👤</div>
+            <h3>Candidate Profile</h3>
+            <p>Manage your personal information and professional details.</p>
+
+            <span id="status-badge" class="badge badge-warning profile-status">
+              Incomplete
+            </span>
+          </div>
+
+          <div class="profile-card profile-progress-card">
+            <h3>Profile Overview</h3>
+            <p>
+              Keep your information updated to make your
+              application process easier.
+            </p>
+
+            <div class="progress-track">
+              <div class="progress-fill"></div>
+            </div>
+          </div>
+
+          <div class="profile-tip">
+            <strong>💡 Career Tip</strong>
+            <p>
+              A complete profile helps employers understand
+              your education, skills, and professional background.
+            </p>
+          </div>
+
+        </aside>
+
+        <!-- RIGHT FORM -->
+        <section class="profile-form-card">
+
+          <div class="form-heading">
+            <h2>Personal Information</h2>
+            <p>Fill in your details to complete your candidate profile.</p>
+          </div>
+
+          <form onsubmit="handleSaveProfile(event)">
+
+            <div class="form-group">
+              <label for="prof-name">Full Name</label>
+              <input
+                type="text"
+                id="prof-name"
+                required
+                placeholder="Enter your full name"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="prof-phone">Phone Number</label>
+              <input
+                type="text"
+                id="prof-phone"
+                required
+                placeholder="08123456789"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="prof-edu">University & Major</label>
+              <input
+                type="text"
+                id="prof-edu"
+                required
+                placeholder="e.g., President University — Information Systems"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="prof-skills">Skills</label>
+              <input
+                type="text"
+                id="prof-skills"
+                required
+                placeholder="HTML, CSS, JavaScript, Git"
+              />
+              <small class="field-hint">
+                Separate each skill with a comma.
+              </small>
+            </div>
+
+            <div class="form-group cv-field">
+              <div class="cv-icon">
+                <span>📄</span>
+                <div>
+                  <strong>CV / Resume</strong>
+                  <small>Add your Google Drive or PDF link</small>
+                </div>
+              </div>
+
+              <label for="prof-cv">
+                CV / Resume Link
+              </label>
+
+              <input
+                type="url"
+                id="prof-cv"
+                required
+                placeholder="https://drive.google.com/..."
+              />
+
+              <small class="field-hint">
+                Make sure your CV link can be accessed by others.
+              </small>
+            </div>
+
+            <button
+              type="submit"
+              class="btn btn-primary profile-save-btn">
+              Save Profile & CV →
+            </button>
+
+          </form>
+
+        </section>
+
+      </div>
     </div>
+
   </main>
 
-  <footer>CareerPath © 2026 — Agile Software Engineering Project</footer>
+  <footer>
+    <div class="footer-content">
+      <a href="index.html" class="brand">
+        Career<span>Path</span>
+      </a>
+
+      <p>
+        Connecting students with opportunities for a brighter future.
+      </p>
+
+      <small>
+        CareerPath © 2026 — Agile Software Engineering Project
+      </small>
+    </div>
+  </footer>
+
   <script src="js/storage.js"></script>
   <script src="js/profile.js"></script>
+
 </body>
 </html>
