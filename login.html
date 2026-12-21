@@ -1,60 +1,810 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CareerPath — Sign In</title>
-  <link rel="stylesheet" href="css/style.css" />
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body.auth-page {
+      margin: 0;
+      min-height: 100vh;
+      background: #f5f7fc;
+      font-family: Arial, sans-serif;
+      color: #172554;
+    }
+
+    .auth-navbar {
+      background: white;
+      padding: 20px 5%;
+      border-bottom: 1px solid #e8edf5;
+    }
+
+    .auth-navbar .nav-container {
+      max-width: 1300px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .auth-navbar .brand {
+      font-size: 27px;
+      font-weight: 800;
+      color: #172554;
+      text-decoration: none;
+    }
+
+    .auth-navbar .brand span,
+    .mobile-brand span {
+      color: #3976ed;
+    }
+
+    .auth-navbar .nav-links a {
+      color: #64748b;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .auth-main {
+      padding: 35px 20px;
+    }
+
+    .auth-wrapper {
+      max-width: 1150px;
+      min-height: 680px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1fr 0.9fr;
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 15px 50px rgba(30, 55, 100, 0.10);
+    }
+
+    .auth-visual {
+      position: relative;
+      overflow: hidden;
+      padding: 65px 55px 35px;
+      color: white;
+      background: linear-gradient(145deg, #101d49, #233f91 65%, #5542b8);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .visual-glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(3px);
+      pointer-events: none;
+    }
+
+    .glow-one {
+      width: 280px;
+      height: 280px;
+      background: rgba(93, 123, 255, 0.20);
+      top: -100px;
+      right: -80px;
+    }
+
+    .glow-two {
+      width: 250px;
+      height: 250px;
+      background: rgba(153, 91, 255, 0.20);
+      bottom: -100px;
+      left: -90px;
+    }
+
+    .visual-content,
+    .visual-footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    .visual-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: #c7d7ff;
+    }
+
+    .label-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #66e6bd;
+    }
+
+    .auth-visual h1 {
+      font-size: 43px;
+      line-height: 1.2;
+      margin: 28px 0 18px;
+      color: white;
+    }
+
+    .auth-visual h1 span {
+      color: #8eb5ff;
+    }
+
+    .visual-description {
+      color: #d4def8;
+      font-size: 14px;
+      line-height: 1.8;
+      max-width: 390px;
+    }
+
+    .visual-benefits {
+      display: grid;
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    .benefit-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      color: #eef3ff;
+    }
+
+    .benefit-icon {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.14);
+      color: #a9c5ff;
+    }
+
+    .career-illustration {
+      position: relative;
+      height: 175px;
+      margin-top: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .illustration-orbit {
+      position: absolute;
+      border: 1px solid rgba(255,255,255,0.13);
+      border-radius: 50%;
+    }
+
+    .orbit-one {
+      width: 300px;
+      height: 130px;
+      transform: rotate(-15deg);
+    }
+
+    .orbit-two {
+      width: 250px;
+      height: 155px;
+      transform: rotate(25deg);
+    }
+
+    .illustration-card {
+      position: relative;
+      z-index: 1;
+      width: 260px;
+      padding: 17px;
+      border-radius: 15px;
+      background: rgba(255,255,255,0.13);
+      border: 1px solid rgba(255,255,255,0.25);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+    }
+
+    .illustration-top,
+    .illustration-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .illustration-symbol {
+      color: #b7d0ff;
+    }
+
+    .illustration-status {
+      font-size: 11px;
+      color: #dce7ff;
+    }
+
+    .illustration-heading {
+      margin: 13px 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .illustration-line {
+      height: 6px;
+      background: rgba(255,255,255,0.25);
+      border-radius: 10px;
+      margin-bottom: 8px;
+    }
+
+    .line-long {
+      width: 85%;
+    }
+
+    .line-short {
+      width: 55%;
+    }
+
+    .illustration-progress {
+      height: 6px;
+      margin: 15px 0 10px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.2);
+    }
+
+    .illustration-progress span {
+      display: block;
+      width: 75%;
+      height: 100%;
+      border-radius: 10px;
+      background: #82e5c1;
+    }
+
+    .illustration-bottom {
+      font-size: 10px;
+      color: #dce7ff;
+    }
+
+    .floating-tag {
+      position: absolute;
+      z-index: 2;
+      padding: 10px 13px;
+      background: white;
+      color: #263b75;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .floating-tag span {
+      color: #4778ed;
+      margin-right: 5px;
+    }
+
+    .tag-top {
+      top: 0;
+      right: 0;
+    }
+
+    .tag-bottom {
+      bottom: 0;
+      left: 0;
+    }
+
+    .visual-footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 25px;
+      color: #c5d3f4;
+      font-size: 10px;
+      letter-spacing: 1px;
+    }
+
+    .auth-form-section {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 55px 45px;
+      background: white;
+    }
+
+    .auth-form-container {
+      width: 100%;
+      max-width: 390px;
+    }
+
+    .mobile-brand {
+      display: none;
+    }
+
+    .form-eyebrow {
+      color: #527ce5;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+    }
+
+    .form-heading h2 {
+      margin: 13px 0 8px;
+      color: #172554;
+      font-size: 31px;
+    }
+
+    .form-heading p {
+      margin: 0;
+      color: #78849a;
+      font-size: 14px;
+    }
+
+    .auth-tabs {
+      display: flex;
+      padding: 5px;
+      margin: 30px 0;
+      background: #f1f4fa;
+      border-radius: 11px;
+      gap: 5px;
+    }
+
+    .auth-tabs button {
+      flex: 1;
+      border: none;
+      border-radius: 8px;
+      padding: 12px;
+      background: transparent;
+      color: #75819a;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .auth-tabs button.btn-primary {
+      background: white;
+      color: #3469dc;
+      box-shadow: 0 2px 8px rgba(20,40,80,0.09);
+    }
+
+    .auth-form .form-group {
+      margin-bottom: 20px;
+    }
+
+    .auth-form label {
+      display: block;
+      margin-bottom: 9px;
+      color: #283653;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .auth-input-wrapper {
+      position: relative;
+    }
+
+    .auth-input-wrapper input {
+      width: 100%;
+      height: 49px;
+      padding: 0 65px 0 43px;
+      border: 1px solid #dce3ef;
+      border-radius: 10px;
+      outline: none;
+      background: #fbfcff;
+      color: #172554;
+      font-size: 13px;
+      transition: 0.2s;
+    }
+
+    .auth-input-wrapper input:focus {
+      border-color: #527ce5;
+      box-shadow: 0 0 0 3px rgba(82,124,229,0.12);
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #8a98b2;
+      z-index: 1;
+    }
+
+    .password-toggle {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: none;
+      color: #527ce5;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .input-hint {
+      display: block;
+      margin-top: 8px;
+      color: #8a95a8;
+      font-size: 11px;
+    }
+
+    .auth-submit {
+      width: 100%;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 19px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(100deg, #326be5, #7250db);
+      color: white;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 7px 17px rgba(69,99,210,0.22);
+      transition: 0.2s;
+    }
+
+    .auth-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(69,99,210,0.3);
+    }
+
+    .submit-arrow {
+      font-size: 20px;
+    }
+
+    .switch-text {
+      margin-top: 23px;
+      text-align: center;
+      color: #8993a5;
+      font-size: 12px;
+    }
+
+    .switch-text button {
+      border: none;
+      background: none;
+      color: #4775df;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .auth-divider span {
+      flex: 1;
+      height: 1px;
+      background: #e9edf4;
+    }
+
+    .auth-divider p {
+      color: #a0a9b9;
+      font-size: 9px;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+
+    .auth-bottom-text {
+      margin-top: 14px;
+      text-align: center;
+      color: #a0a9b9;
+      font-size: 11px;
+    }
+
+    .auth-footer {
+      padding: 15px;
+      text-align: center;
+      color: #8a94a6;
+      font-size: 11px;
+    }
+
+    @media (max-width: 850px) {
+      .auth-wrapper {
+        grid-template-columns: 1fr;
+        max-width: 520px;
+      }
+
+      .auth-visual {
+        padding: 40px 35px 25px;
+      }
+
+      .auth-visual h1 {
+        font-size: 34px;
+      }
+
+      .career-illustration {
+        height: 155px;
+      }
+
+      .auth-form-section {
+        padding: 45px 35px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .auth-main {
+        padding: 15px 10px;
+      }
+
+      .auth-visual {
+        padding: 35px 23px 20px;
+      }
+
+      .auth-visual h1 {
+        font-size: 30px;
+      }
+
+      .auth-form-section {
+        padding: 35px 22px;
+      }
+
+      .form-heading h2 {
+        font-size: 26px;
+      }
+
+      .visual-footer {
+        font-size: 9px;
+      }
+    }
+  </style>
 </head>
-<body>
-  <header class="navbar">
+
+<body class="auth-page">
+
+  <header class="navbar auth-navbar">
     <div class="nav-container">
-      <a href="index.html" class="brand">Career<span>Path</span></a>
+      <a href="index.html" class="brand">
+        Career<span>Path</span>
+      </a>
       <nav class="nav-links">
         <a href="index.html">Explore Jobs</a>
       </nav>
     </div>
   </header>
 
-  <main class="container">
-    <div class="form-box">
-      <div style="display:flex; gap:10px; margin-bottom:20px;">
-        <button id="btn-tab-login" onclick="toggleAuthMode('login')" class="btn btn-primary" style="flex:1;">Sign In</button>
-        <button id="btn-tab-register" onclick="toggleAuthMode('register')" class="btn" style="flex:1;">Register</button>
-      </div>
+  <main class="auth-main">
+    <div class="auth-wrapper">
 
-      <form id="login-form" onsubmit="handleLogin(event)">
-        <div class="form-group">
-          <label>Email</label>
-          <input type="email" id="login-email" required />
-        </div>
-        <div class="form-group">
-          <label>Password</label>
-          <input type="password" id="login-password" required />
-        </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;">Sign In</button>
-      </form>
+      <section class="auth-visual">
+        <div class="visual-glow glow-one"></div>
+        <div class="visual-glow glow-two"></div>
 
-      <form id="register-form" onsubmit="handleRegister(event)" style="display:none;">
-        <div class="form-group">
-          <label>Full Name</label>
-          <input type="text" id="reg-name" required />
+        <div class="visual-content">
+          <span class="visual-label">
+            <span class="label-dot"></span>
+            YOUR CAREER JOURNEY STARTS HERE
+          </span>
+
+          <h1>
+            Build Your<br>
+            <span>Future.</span><br>
+            Find Your<br>
+            <span>Path.</span>
+          </h1>
+
+          <p class="visual-description">
+            Discover opportunities, explore your potential,
+            and take the next step toward your dream career
+            with CareerPath.
+          </p>
+
+          <div class="visual-benefits">
+            <div class="benefit-item">
+              <span class="benefit-icon">✦</span>
+              Explore career opportunities
+            </div>
+            <div class="benefit-item">
+              <span class="benefit-icon">↗</span>
+              Find jobs that match your skills
+            </div>
+            <div class="benefit-item">
+              <span class="benefit-icon">✓</span>
+              Build your professional profile
+            </div>
+          </div>
+
+          <div class="career-illustration">
+            <div class="illustration-orbit orbit-one"></div>
+            <div class="illustration-orbit orbit-two"></div>
+
+            <div class="illustration-card">
+              <div class="illustration-top">
+                <span class="illustration-symbol">✦</span>
+                <span class="illustration-status">Career Growth</span>
+              </div>
+              <div class="illustration-heading">
+                Your next opportunity
+              </div>
+              <div class="illustration-line line-long"></div>
+              <div class="illustration-line line-short"></div>
+              <div class="illustration-progress"><span></span></div>
+              <div class="illustration-bottom">
+                <span>Keep moving forward</span>
+                <strong>75%</strong>
+              </div>
+            </div>
+
+            <div class="floating-tag tag-top">
+              <span>✧</span> New Opportunities
+            </div>
+            <div class="floating-tag tag-bottom">
+              <span>✓</span> Your Future Begins
+            </div>
+          </div>
         </div>
-        <div class="form-group">
-          <label>Email</label>
-          <input type="email" id="reg-email" required />
+
+        <div class="visual-footer">
+          <span>CAREERPATH</span>
+          <span>Discover. Grow. Succeed.</span>
         </div>
-        <div class="form-group">
-          <label>Password</label>
-          <input type="password" id="reg-password" required minlength="4" />
+      </section>
+
+      <section class="auth-form-section">
+        <div class="auth-form-container">
+
+          <div class="mobile-brand">
+            Career<span>Path</span>
+          </div>
+
+          <div class="form-heading">
+            <span class="form-eyebrow">WELCOME TO CAREERPATH</span>
+            <h2 id="auth-heading">Welcome Back!</h2>
+            <p id="auth-description">
+              Sign in to continue your career journey.
+            </p>
+          </div>
+
+          <div class="auth-tabs">
+            <button type="button" id="btn-tab-login"
+              class="btn btn-primary"
+              onclick="toggleAuthMode('login')">
+              Sign In
+            </button>
+
+            <button type="button" id="btn-tab-register"
+              class="btn"
+              onclick="toggleAuthMode('register')">
+              Register
+            </button>
+          </div>
+
+          <form id="login-form" class="auth-form"
+            onsubmit="handleLogin(event)">
+
+            <div class="form-group">
+              <label for="login-email">Email Address</label>
+              <div class="auth-input-wrapper">
+                <span class="input-icon">✉</span>
+                <input type="email" id="login-email"
+                  placeholder="Enter your email"
+                  autocomplete="email" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="login-password">Password</label>
+              <div class="auth-input-wrapper">
+                <span class="input-icon">⌑</span>
+                <input type="password" id="login-password"
+                  placeholder="Enter your password"
+                  autocomplete="current-password" required>
+                <button type="button" class="password-toggle"
+                  onclick="togglePassword('login-password', this)">
+                  Show
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" class="auth-submit">
+              <span>Sign In</span>
+              <span class="submit-arrow">→</span>
+            </button>
+
+            <p class="switch-text">
+              Don't have an account?
+              <button type="button"
+                onclick="toggleAuthMode('register')">
+                Create Account
+              </button>
+            </p>
+          </form>
+
+          <form id="register-form" class="auth-form"
+            onsubmit="handleRegister(event)"
+            style="display:none;">
+
+            <div class="form-group">
+              <label for="reg-name">Full Name</label>
+              <div class="auth-input-wrapper">
+                <span class="input-icon">♙</span>
+                <input type="text" id="reg-name"
+                  placeholder="Enter your full name"
+                  autocomplete="name" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-email">Email Address</label>
+              <div class="auth-input-wrapper">
+                <span class="input-icon">✉</span>
+                <input type="email" id="reg-email"
+                  placeholder="Enter your email"
+                  autocomplete="email" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-password">Password</label>
+              <div class="auth-input-wrapper">
+                <span class="input-icon">⌑</span>
+                <input type="password" id="reg-password"
+                  placeholder="Create a password"
+                  autocomplete="new-password"
+                  minlength="4" required>
+                <button type="button" class="password-toggle"
+                  onclick="togglePassword('reg-password', this)">
+                  Show
+                </button>
+              </div>
+              <small class="input-hint">
+                Password must contain at least 4 characters.
+              </small>
+            </div>
+
+            <button type="submit" class="auth-submit">
+              <span>Create Account</span>
+              <span class="submit-arrow">→</span>
+            </button>
+
+            <p class="switch-text">
+              Already have an account?
+              <button type="button"
+                onclick="toggleAuthMode('login')">
+                Sign In
+              </button>
+            </p>
+          </form>
+
+          <div class="auth-divider">
+            <span></span>
+            <p>YOUR JOURNEY STARTS HERE</p>
+            <span></span>
+          </div>
+
+          <p class="auth-bottom-text">
+            Find opportunities. Shape your future.
+          </p>
+
         </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;">Create Account</button>
-      </form>
+      </section>
     </div>
   </main>
 
-  <footer>CareerPath © 2026 — Agile Software Engineering Project</footer>
+  <footer class="auth-footer">
+    CareerPath © 2026 — Agile Software Engineering Project
+  </footer>
+
   <script src="js/storage.js"></script>
   <script src="js/auth.js"></script>
+
+  <script>
+    function togglePassword(inputId, button) {
+      const input = document.getElementById(inputId);
+
+      if (input.type === "password") {
+        input.type = "text";
+        button.textContent = "Hide";
+      } else {
+        input.type = "password";
+        button.textContent = "Show";
+      }
+    }
+  </script>
+
 </body>
 </html>
