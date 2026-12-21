@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,55 +7,272 @@
   <title>CareerPath — Explore Jobs</title>
   <link rel="stylesheet" href="css/style.css" />
 </head>
+
 <body>
+
+  <!-- NAVBAR -->
   <header class="navbar">
     <div class="nav-container">
-      <a href="index.html" class="brand">Career<span>Path</span></a>
+      <a href="index.html" class="brand">
+        Career<span>Path.</span>
+      </a>
+
       <nav class="nav-links">
         <a href="index.html" class="active">Explore Jobs</a>
         <a href="applications.html">My Applications</a>
         <a href="profile.html">Profile & CV</a>
       </nav>
+
       <div id="nav-auth"></div>
     </div>
   </header>
 
   <main class="container">
-    <section class="hero">
-      <h1>Find Internships & Entry-Level Roles</h1>
-      <p>Curated vacancies for university students and fresh graduates.</p>
-      <div class="search-bar">
-        <input type="text" id="search-input" oninput="renderJobCards()" placeholder="Search by role title or company..." />
-        <div class="filter-group">
-          <button class="btn btn-primary filter-btn" onclick="filterCategory('All', this)">All</button>
-          <button class="btn filter-btn" onclick="filterCategory('Internship', this)">Internship</button>
-          <button class="btn filter-btn" onclick="filterCategory('Full-time', this)">Full-time</button>
+
+    <!-- HERO SECTION -->
+    <section class="career-hero">
+      <div class="hero-content">
+        <span class="hero-label">YOUR CAREER STARTS HERE</span>
+
+        <h1>
+          Discover Your Next
+          <span>Career Opportunity.</span>
+        </h1>
+
+        <p>
+          Explore internships and entry-level jobs.
+          Find opportunities that match your skills,
+          passion, and future goals.
+        </p>
+
+        <a href="#jobs-section" class="hero-cta">
+          Explore Opportunities →
+        </a>
+
+        <div class="hero-trust">
+          <span>✓ Student Friendly</span>
+          <span>✓ Internship Opportunities</span>
+          <span>✓ Career Growth</span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="visual-circle"></div>
+
+        <div class="visual-main-card">
+          <div class="visual-icon">💼</div>
+          <h3>Start Your Journey</h3>
+          <p>Build experience. Grow your future.</p>
+
+          <div class="visual-progress">
+            <span></span>
+          </div>
+
+          <div class="visual-bottom">
+            <span>Career Development</span>
+            <strong>Explore</strong>
+          </div>
+        </div>
+
+        <div class="floating-card floating-top">
+          <span>✨</span>
+          <div>
+            <strong>New Opportunities</strong>
+            <small>Find your potential</small>
+          </div>
+        </div>
+
+        <div class="floating-card floating-bottom">
+          <span>🚀</span>
+          <div>
+            <strong>Grow Your Career</strong>
+            <small>One step at a time</small>
+          </div>
         </div>
       </div>
     </section>
 
-    <p id="jobs-count" style="font-size:0.85rem; color:#64748b; margin-bottom:14px;"></p>
-    <section id="jobs-grid" class="jobs-grid"></section>
+    <!-- INTRODUCTION -->
+    <section class="section-heading" id="jobs-section">
+      <div>
+        <span class="section-eyebrow">FIND YOUR FUTURE</span>
+        <h2>Explore Career Opportunities</h2>
+        <p>
+          Discover positions designed for students
+          and fresh graduates.
+        </p>
+      </div>
+    </section>
+
+    <!-- SEARCH -->
+    <section class="search-panel">
+      <div class="search-heading">
+        <div>
+          <h3>Find Your Perfect Role</h3>
+          <p>Search jobs by position or company name.</p>
+        </div>
+        <span class="search-symbol">⌕</span>
+      </div>
+
+      <div class="search-bar">
+        <input
+          type="text"
+          id="search-input"
+          oninput="renderJobCards()"
+          placeholder="Search by role title or company..."
+        />
+      </div>
+    </section>
+
+    <!-- POPULAR CATEGORIES -->
+    <section class="category-section">
+      <div class="section-heading category-heading">
+        <div>
+          <span class="section-eyebrow">EXPLORE BY INTEREST</span>
+          <h2>Popular Career Fields</h2>
+          <p>Discover different paths for your future career.</p>
+        </div>
+      </div>
+
+      <div class="category-grid">
+
+        <div
+          class="category-card"
+          role="button"
+          tabindex="0"
+          onclick="filterField('Technology', this)"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();filterField('Technology',this)}">
+
+          <div class="category-icon icon-blue">💻</div>
+          <h3>Technology</h3>
+          <p>IT, Software & Data</p>
+        </div>
+
+        <div
+          class="category-card"
+          role="button"
+          tabindex="0"
+          onclick="filterField('Business', this)"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();filterField('Business',this)}">
+
+          <div class="category-icon icon-purple">📊</div>
+          <h3>Business</h3>
+          <p>Management & Finance</p>
+        </div>
+
+        <div
+          class="category-card"
+          role="button"
+          tabindex="0"
+          onclick="filterField('Creative', this)"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();filterField('Creative',this)}">
+
+          <div class="category-icon icon-orange">🎨</div>
+          <h3>Creative</h3>
+          <p>Design & Marketing</p>
+        </div>
+
+        <div
+          class="category-card"
+          role="button"
+          tabindex="0"
+          onclick="filterField('Communication', this)"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();filterField('Communication',this)}">
+
+          <div class="category-icon icon-green">📢</div>
+          <h3>Communication</h3>
+          <p>Media & Public Relations</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- JOB LISTINGS -->
+    <section class="job-section">
+      <div class="job-section-heading">
+        <div>
+          <span class="section-eyebrow">HANDPICKED OPPORTUNITIES</span>
+          <h2>Available Opportunities</h2>
+          <p>Find a position that matches your career goals.</p>
+        </div>
+
+        <span class="job-section-icon">✦ Featured Listings</span>
+      </div>
+
+      <p id="jobs-count" class="jobs-count"></p>
+
+      <section id="jobs-grid" class="jobs-grid"></section>
+    </section>
+
+    <!-- BOTTOM BANNER -->
+    <section class="career-banner">
+      <div>
+        <span>YOUR NEXT CHAPTER STARTS NOW</span>
+        <h2>Ready to take the first step?</h2>
+        <p>
+          Explore opportunities, build your experience,
+          and move closer to your dream career.
+        </p>
+      </div>
+
+      <a href="profile.html" class="banner-button">
+        Complete Your Profile →
+      </a>
+    </section>
+
   </main>
 
+  <!-- JOB DETAIL MODAL -->
   <div id="job-modal" class="modal-backdrop">
     <div class="modal-content">
-      <span id="m-type" class="badge" style="margin-bottom:8px;"></span>
-      <h2 id="m-title" style="font-size:1.25rem;"></h2>
-      <p id="m-company" style="font-size:0.9rem; color:#64748b; margin-bottom:14px;"></p>
-      <h4 style="font-size:0.85rem; margin-bottom:4px;">Description</h4>
-      <p id="m-desc" style="font-size:0.875rem; color:#475569; margin-bottom:12px;"></p>
-      <h4 style="font-size:0.85rem; margin-bottom:4px;">Requirements</h4>
-      <p id="m-req" style="font-size:0.875rem; color:#475569; margin-bottom:20px;"></p>
-      <div style="display:flex; justify-content:flex-end; gap:10px;">
-        <button onclick="closeJobDetail()" class="btn">Close</button>
-        <button id="m-apply-btn" onclick="submitApplication()" class="btn btn-primary">1-Click Apply</button>
+
+      <span id="m-type" class="badge modal-badge"></span>
+
+      <h2 id="m-title" class="modal-title"></h2>
+
+      <p id="m-company" class="modal-company"></p>
+
+      <h4>Description</h4>
+      <p id="m-desc" class="modal-description"></p>
+
+      <h4>Requirements</h4>
+      <p id="m-req" class="modal-description"></p>
+
+      <div class="modal-actions">
+        <button onclick="closeJobDetail()" class="btn">
+          Close
+        </button>
+
+        <button
+          id="m-apply-btn"
+          onclick="submitApplication()"
+          class="btn btn-primary">
+          1-Click Apply
+        </button>
       </div>
+
     </div>
   </div>
 
-  <footer>CareerPath © 2026 — Agile Software Engineering Project</footer>
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-content">
+      <a href="index.html" class="brand">
+        Career<span>Path.</span>
+      </a>
+
+      <p>
+        Connecting students with opportunities for a brighter future.
+      </p>
+
+      <small>
+        CareerPath © 2026 — Agile Software Engineering Project
+      </small>
+    </div>
+  </footer>
+
   <script src="js/storage.js"></script>
   <script src="js/jobs.js"></script>
+
 </body>
 </html>
